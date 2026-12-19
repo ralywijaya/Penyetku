@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penyetku — Penyetan Autentik Sambal Matah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* FX-09: Lenis recommended styles */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    /* FX-04: Sticky Glassmorphism & Hanging Gold Badge Morph */
+    #site-header {
+      transition: background-color 300ms ease-out, box-shadow 300ms ease-out, backdrop-filter 300ms ease-out, -webkit-backdrop-filter 300ms ease-out;
+    }
+    #site-header.header-scrolled {
+      background-color: rgba(6, 19, 12, 0.80);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    #center-gold-badge {
+      transform: translate3d(-50%, 0, 0) scale(1);
+      transform-origin: top center;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #center-gold-badge:hover {
+      transform: translate3d(-50%, 2px, 0) scale(1);
+    }
+    #center-gold-badge.badge-compact {
+      transform: translate3d(-50%, -6px, 0) scale(0.88);
+    }
+    #center-gold-badge.badge-compact:hover {
+      transform: translate3d(-50%, -4px, 0) scale(0.9);
+    }
+    #center-gold-badge .badge-label {
+      transition: opacity 250ms ease-out, transform 250ms ease-out;
+      will-change: opacity, transform;
+    }
+    #center-gold-badge.badge-compact .badge-label {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+    }
+
+    /* FX-01: Sliding Active Nav Pill */
+    #nav-active-pill {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 30px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, -50%, 0);
+      will-change: transform, opacity;
+    }
+
+    /* Mobile nav slide/fade */
+    #mobile-nav {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0);
+      transition: opacity 220ms ease-out, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    #mobile-nav.mobile-nav-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* FX-02: Rolling Text Button Hover */
+    .btn-roll .roll-text-wrap {
+      display: inline-block;
+      overflow: hidden;
+      height: 1.4em;
+      line-height: 1.4em;
+      vertical-align: middle;
+    }
+    .btn-roll .roll-text-inner {
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(0, 0, 0);
+      transition: transform 300ms ease-out;
+      will-change: transform;
+    }
+    .btn-roll .roll-text-line {
+      display: block;
+      height: 1.4em;
+      line-height: 1.4em;
+    }
+    .btn-roll:hover .roll-text-inner,
+    .btn-roll:focus-visible .roll-text-inner {
+      transform: translate3d(0, -50%, 0);
+    }
+
+    /* Section 6: Mobile horizontal snap carousel scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Section 8: Smooth Modal Transition (GPU-only) */
+    #order-modal {
+      opacity: 0;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    #order-modal.modal-open {
+      opacity: 1;
+    }
+    #order-modal-dialog {
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    #order-modal.modal-open #order-modal-dialog {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Reduced motion accessibility override */
+    @media (prefers-reduced-motion: reduce) {
+      #site-header,
+      #center-gold-badge,
+      #center-gold-badge .badge-label,
+      #mobile-nav,
+      #order-modal,
+      #order-modal-dialog,
+      .btn-roll .roll-text-inner {
+        transition-duration: 0.01ms !important;
+      }
+      .btn-roll:hover .roll-text-inner,
+      .btn-roll:focus-visible .roll-text-inner {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-body-text font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Section 1: Navigation Bar (Header) -->
+    <header id="site-header" class="sticky top-0 z-40 bg-surface-deep/95 border-b border-outline">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between relative">
+        <!-- Left: Brand Wordmark -->
+        <a href="#beranda" class="font-label text-label-lg text-on-surface uppercase tracking-wider hover:text-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">PENYETKU</span>
+        </a>
+
+        <!-- Center: Prominent Hanging Vertical Gold Badge Logo -->
+        <a id="center-gold-badge" href="#beranda" aria-label="Penyetku Beranda" class="absolute left-1/2 top-0 z-50 bg-primary text-on-primary px-3 pt-3 pb-3.5 rounded-b-sm shadow-lg flex flex-col items-center gap-1">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M5 14C5 19.5228 9.02944 24 14 24C18.9706 24 23 19.5228 23 14H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M18.5 5.5L13 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9.5 11.5C10.5 9.5 12.5 9 13.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span data-design-text-token="label-sm" class="badge-label font-label text-label-sm uppercase text-on-primary">PENYETKU</span>
+        </a>
+
+        <!-- Right: 6 Nav Links + Circular Gold Cart/Order Button -->
+        <div class="flex items-center gap-3">
+          <nav aria-label="Main menu" class="hidden min-[1140px]:block">
+            <ul
+              data-component-id="list-interactive"
+              data-component-type="list"
+              data-component-variant="interactive"
+              class="relative flex items-center gap-0.5"
+            >
+              <!-- FX-01: Sliding Active Pill -->
+              <li aria-hidden="true" id="nav-active-pill" class="rounded-full bg-primary/15 border border-outline-gold/40"></li>
+              <li class="relative z-10">
+                <a href="#beranda" aria-current="page" class="inline-block whitespace-nowrap px-2 py-1 rounded-full text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Beranda</span>
+                </a>
+              </li>
+              <li class="relative z-10">
+                <a href="#menu" class="inline-block whitespace-nowrap px-2 py-1 rounded-full text-body-text hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Menu</span>
+                </a>
+              </li>
+              <li class="relative z-10">
+                <a href="#galeri" class="inline-block whitespace-nowrap px-2 py-1 rounded-full text-body-text hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Galeri</span>
+                </a>
+              </li>
+              <li class="relative z-10">
+                <a href="#event-promo" class="inline-block whitespace-nowrap px-2 py-1 rounded-full text-body-text hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Event &amp; Promo</span>
+                </a>
+              </li>
+              <li class="relative z-10">
+                <a href="#tentang" class="inline-block whitespace-nowrap px-2 py-1 rounded-full text-body-text hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Tentang Kami</span>
+                </a>
+              </li>
+              <li class="relative z-10">
+                <a href="#lokasi" class="inline-block whitespace-nowrap px-2 py-1 rounded-full text-body-text hover:text-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Lokasi</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- COMPONENT: button-icon -->
+          <button
+            id="open-order-btn"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Pesan atau lihat keranjang"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface relative"
+          >
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_bag</span>
+          </button>
+
+          <!-- Mobile Nav Toggle -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            class="min-[1140px]:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline text-on-surface hover:border-outline-gold"
+          >
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden min-[1140px]:hidden border-t border-outline bg-surface-deep px-page-margin py-gutter-md">
+        <ul class="flex flex-col gap-gutter-md">
+          <li><a href="#beranda" class="block font-body text-body-md text-on-surface hover:text-primary transition-colors">Beranda</a></li>
+          <li><a href="#menu" class="block font-body text-body-md text-body-text hover:text-primary transition-colors">Menu</a></li>
+          <li><a href="#galeri" class="block font-body text-body-md text-body-text hover:text-primary transition-colors">Galeri</a></li>
+          <li><a href="#event-promo" class="block font-body text-body-md text-body-text hover:text-primary transition-colors">Event &amp; Promo</a></li>
+          <li><a href="#tentang" class="block font-body text-body-md text-body-text hover:text-primary transition-colors">Tentang Kami</a></li>
+          <li><a href="#lokasi" class="block font-body text-body-md text-body-text hover:text-primary transition-colors">Lokasi</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Section 2: Hero Section (Above the Fold) -->
+      <section id="beranda" class="relative overflow-hidden bg-surface-deep min-h-[580px] md:min-h-[660px] flex items-center">
+        <img
+          src="../../images/hero_penyet_matah.jpg"
+          alt="Ayam Penyet Autentik dengan Sambal Matah segar di atas meja kayu gelap"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        >
+        <!-- Left-to-right gradient scrim for crisp text legibility -->
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/85 to-surface-deep/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-surface-deep/40"></div>
+
+        <div class="relative z-10 max-w-[1200px] mx-auto w-full px-page-margin py-section-y">
+          <div class="max-w-xl flex flex-col items-start gap-gutter-lg">
+            <!-- COMPONENT: typography-display -->
+            <h1
+              data-component-id="typography-display"
+              data-component-type="typography"
+              data-component-variant="display"
+              data-design-text-token="display-lg"
+              class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase text-balance"
+            >
+              <span class="block overflow-hidden"><span class="hero-reveal-line block">PENYETAN AUTENTIK</span></span>
+              <span class="block overflow-hidden"><span class="hero-reveal-line block">SAMBAL MATAH</span></span>
+            </h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p
+              data-component-id="typography-body"
+              data-component-type="typography"
+              data-component-variant="body"
+              data-design-text-token="body-md"
+              class="hero-fade-up font-body text-body-md text-body-text max-w-prose text-pretty"
+            >Perpaduan renyahnya lauk penyet pilihan dengan kesegaran racikan Sambal Matah khas Nusantara yang diulek dan diracik segar setiap hari.</p>
+
+            <!-- Primary & WhatsApp CTA Row -->
+            <div class="hero-fade-up flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary (FX-02 Rolling Text Hover) -->
+              <button
+                id="hero-order-btn"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="button"
+                class="btn-roll inline-flex items-center justify-center px-gutter-xl py-3.5 bg-secondary text-on-secondary rounded-sm uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <span data-design-text-token="label-lg" class="roll-text-wrap font-label text-label-lg font-semibold">
+                  <span class="roll-text-inner">
+                    <span class="roll-text-line">PESAN SEKARANG</span>
+                    <span class="roll-text-line" aria-hidden="true">PESAN SEKARANG</span>
+                  </span>
+                </span>
+              </button>
+
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20Penyetku,%20saya%20ingin%20bertanya%20atau%20memesan."
+                class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 bg-on-surface text-on-primary rounded-sm border border-primary transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold uppercase">Hubungi via</span>
+                <img
+                  src="../../uploads/whatsapp-logo-colored-2194x512-zonalogo-c779aa.png"
+                  alt="WhatsApp"
+                  width="86"
+                  height="20"
+                  class="h-5 w-auto object-contain"
+                >
+              </a>
+            </div>
+
+            <!-- Delivery Partners: ShopeeFood & GrabFood -->
+            <div class="hero-fade-up flex flex-col gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-body-text">Pesan Antar Online Melalui</span>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a
+                  href="#menu"
+                  aria-label="Pesan melalui ShopeeFood"
+                  class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 bg-on-surface text-on-primary rounded-sm border border-outline-gold transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  <img
+                    src="../../uploads/shopee-food-logo-colored-1285x256-zonalo-5e6d6b.png"
+                    alt="ShopeeFood"
+                    width="100"
+                    height="20"
+                    class="h-5 w-auto object-contain"
+                  >
+                </a>
+
+                <a
+                  href="#menu"
+                  aria-label="Pesan melalui GrabFood"
+                  class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 bg-on-surface text-on-primary rounded-sm border border-outline-gold transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  <svg width="102" height="20" viewBox="0 0 112 22" fill="none" aria-label="GrabFood" role="img">
+                    <circle cx="10" cy="11" r="9" fill="#00B14F"/>
+                    <path d="M6.5 11.5C6.5 9.2 8.2 7.5 10.5 7.5C11.9 7.5 13 8.1 13.7 9L12.3 10.1C11.9 9.5 11.3 9.2 10.5 9.2C9.2 9.2 8.3 10.1 8.3 11.5C8.3 12.9 9.2 13.8 10.6 13.8C11.6 13.8 12.3 13.3 12.5 12.5H10.5V11H14.3V11.8C14.3 14 12.8 15.5 10.5 15.5C8.2 15.5 6.5 13.8 6.5 11.5Z" fill="#FFFFFF"/>
+                    <text x="24" y="15.5" fill="#00B14F" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" letter-spacing="-0.2">GrabFood</text>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Keunggulan & Signature Grid (3-Column Highlight) -->
+      <section id="keunggulan" class="relative overflow-hidden bg-surface py-section-y">
+        <!-- FX-06: Subtle Dark-Gold Atmospheric Glow -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[380px] rounded-full blur-[100px]"
+          style="background: radial-gradient(circle, rgba(229, 193, 88, 0.06) 0%, rgba(229, 193, 88, 0) 70%);"
+        ></div>
+
+        <div class="relative z-10 max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="text-center">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Kenikmatan Khas Penyetku
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Col 1: Left Card -->
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="keunggulan-card bg-surface-container border border-outline rounded-sm p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md h-full"
+            >
+              <div class="w-14 h-14 rounded-full border border-primary flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">spa</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-container">Sambal Matah Segar</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-body-text text-pretty">
+                  Irisan tipis bawang merah, serai wangi, cabai rawit, dan daun jeruk nipis yang disiram minyak kelapa hangat tepat saat pesanan disajikan.
+                </p>
+              </div>
+            </article>
+
+            <!-- Col 2: Center Full Image Card -->
+            <div class="keunggulan-center-frame rounded-sm overflow-hidden border border-outline bg-surface-deep aspect-[4/3] md:aspect-auto min-h-[280px] h-full">
+              <img
+                src="../../images/card_sambal_matah.jpg"
+                alt="Iga Penyet dan Bebek Penyet dengan Sambal Matah dalam cobek batu hitam"
+                class="keunggulan-parallax-img w-full h-full object-cover"
+              >
+            </div>
+
+            <!-- Col 3: Right Card -->
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="keunggulan-card bg-surface-container border border-outline rounded-sm p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md h-full"
+            >
+              <div class="w-14 h-14 rounded-full border border-primary flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">local_fire_department</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-container">Bumbu Rempah Pilihan</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-body-text text-pretty">
+                  Proses ungkep tradisional menggunakan rempah Nusantara pilihan agar daging tetap empuk, gurih, dan meresap hingga ke tulang.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Cerita & Filosofi Rasa (2-Column Split) -->
+      <section id="tentang" class="bg-surface-deep py-section-y">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-center">
+          <!-- Left: 4:3 Editorial Photo -->
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-outline">
+            <img
+              src="../../images/story_nasi_penyet.jpg"
+              alt="Sajian lengkap Nasi Penyet dengan ayam goreng keemasan dan sambal matah segar"
+              class="story-photo-reveal w-full h-full object-cover"
+            >
+          </div>
+
+          <!-- Right: Story Text -->
+          <div class="flex flex-col gap-gutter-lg md:pl-gutter-lg">
+            <h2 data-design-text-token="headline-lg" class="story-text-reveal font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Racikan Warisan, Rasa Tak Terlupakan
+            </h2>
+            <div class="flex flex-col gap-gutter-md">
+              <p data-design-text-token="body-md" class="story-text-reveal font-body text-body-md text-body-text max-w-prose text-pretty">
+                Berawal dari dapur keluarga yang menjaga keaslian resep ulekan Nusantara, Penyetku menghadirkan hidangan penyetan berkelas dengan standar bahan baku terbaik setiap harinya.
+              </p>
+              <p data-design-text-token="body-md" class="story-text-reveal font-body text-body-md text-body-text max-w-prose text-pretty">
+                Setiap potongan ayam kampung, iga sapi, hingga bebek pilihan digoreng dadakan agar tetap renyah di luar dan lembut di dalam, berpadu harmonis dengan pedas segar Sambal Matah racikan langsung.
+              </p>
+            </div>
+            <div class="story-text-reveal flex justify-end pt-gutter-sm">
+              <a href="#menu" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Lihat Cerita Kami</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Menu Favorit & Pilihan Sambal (2-Column Asymmetric) -->
+      <section id="menu" class="bg-surface py-section-y overflow-hidden">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left: Signature Menu List -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Menu Andalan Penyetku
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-body-text max-w-prose text-pretty">
+                Pilihan sajian terfavorit yang diracik hangat bersama nasi pulen, lalapan segar, dan siraman Sambal Matah autentik.
+              </p>
+            </div>
+
+            <!-- COMPONENT: list-two-line -->
+            <ul
+              data-component-id="list-two-line"
+              data-component-type="list"
+              data-component-variant="two-line"
+              class="flex flex-col gap-gutter-lg"
+            >
+              <li class="flex items-start gap-gutter-md pb-gutter-lg border-b border-outline">
+                <img
+                  src="../../images/thumb_ayam_penyet.jpg"
+                  alt="Ayam Kampung Penyet Sambal Matah"
+                  class="w-20 h-20 object-cover rounded-sm border border-outline shrink-0"
+                >
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex items-baseline justify-between gap-gutter-md">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ayam Kampung Penyet Sambal Matah</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums shrink-0">Rp 35.000</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-body-text text-pretty">
+                    Ayam kampung ungkep goreng renyah dengan siraman sambal matah segar, tempe goreng, dan daun kemangi.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md pb-gutter-lg border-b border-outline">
+                <img
+                  src="../../images/thumb_iga_penyet.jpg"
+                  alt="Iga Sapi Penyet Sambal Matah"
+                  class="w-20 h-20 object-cover rounded-sm border border-outline shrink-0"
+                >
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex items-baseline justify-between gap-gutter-md">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Iga Sapi Penyet Sambal Matah</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums shrink-0">Rp 55.000</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-body-text text-pretty">
+                    Iga sapi empuk berbumbu rempah karamel yang dipenyet hangat bersama taburan bawang merah dan serai segar.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <img
+                  src="../../images/thumb_bebek_penyet.jpg"
+                  alt="Bebek Goreng Penyet Sambal Matah"
+                  class="w-20 h-20 object-cover rounded-sm border border-outline shrink-0"
+                >
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex items-baseline justify-between gap-gutter-md">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bebek Goreng Penyet Sambal Matah</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums shrink-0">Rp 45.000</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-body-text text-pretty">
+                    Bebek goreng kulit garing daging lembut dengan perpaduan sambal matah Bali dan sambal bajak khas.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Seamless Top-Down Sambal Pot Visual -->
+          <div class="lg:col-span-5 flex items-center justify-center relative">
+            <div class="relative w-full max-w-md aspect-square rounded-sm overflow-hidden">
+              <img
+                src="../../images/sambal_pot_topdown.jpg"
+                alt="Panci besi berisi Sambal Matah segar dan sambal bajak tampak atas"
+                class="menu-sambal-visual w-full h-full object-cover"
+              >
+              <!-- Soft radial edge blend into #0A1F14 -->
+              <div class="pointer-events-none absolute inset-0 shadow-[inset_0_0_48px_24px_#0A1F14]"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Galeri Penyetku -->
+      <section id="galeri" class="bg-surface-deep py-section-y">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Galeri Suasana &amp; Sajian
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-body-text max-w-prose text-pretty">
+                Intip kehangatan ruang bersantap bernuansa Nusantara modern serta proses peracikan sambal segar setiap harinya.
+              </p>
+            </div>
+          </div>
+
+          <div class="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-page-margin px-page-margin md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-gutter-lg items-stretch">
+            <figure class="gallery-fig gallery-fig-side shrink-0 w-[82vw] sm:w-[68vw] snap-center md:w-auto md:shrink flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-outline bg-surface-container">
+                <img
+                  src="../../images/gallery_ambiance.jpg"
+                  alt="Interior restoran Penyetku bernuansa hijau zamrud gelap dan kayu jati hangat"
+                  class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-105"
+                >
+              </div>
+              <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-body-text">
+                Ruang bersantap eksklusif di Outlet Senopati
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-fig gallery-fig-center shrink-0 w-[82vw] sm:w-[68vw] snap-center md:w-auto md:shrink flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-outline bg-surface-container">
+                <img
+                  src="../../images/gallery_sambal_craft.jpg"
+                  alt="Racikan bahan segar Sambal Matah di atas cobek batu hitam"
+                  class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-105"
+                >
+              </div>
+              <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-body-text">
+                Irisan serai, bawang merah, dan cabai segar di cobek batu
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-fig gallery-fig-side shrink-0 w-[82vw] sm:w-[68vw] snap-center md:w-auto md:shrink flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-outline bg-surface-container">
+                <img
+                  src="../../images/gallery_platter_feast.jpg"
+                  alt="Sajian komplit paket kembulan Ayam, Iga, dan Bebek Penyet Sambal Matah"
+                  class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-105"
+                >
+              </div>
+              <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-body-text">
+                Hidangan kembulan favorit untuk santap bersama
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Event & Promo -->
+      <section id="event-promo" class="bg-surface py-section-y">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Event &amp; Promo Spesial
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-body-text max-w-prose text-pretty">
+              Nikmati penawaran terbatas dan acara kuliner spesial langsung di gerai Penyetku.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Promo Card 1 -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="promo-card bg-surface-container border border-outline hover:border-outline-gold transition-colors duration-300 rounded-sm overflow-hidden flex flex-col h-full"
+            >
+              <div class="aspect-video w-full overflow-hidden border-b border-outline">
+                <img
+                  src="../../images/promo_paket_kembulan.jpg"
+                  alt="Promo Paket Kembulan Berempat Penyetku"
+                  class="w-full h-full object-cover"
+                >
+              </div>
+              <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Promo Spesial</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Hemat 20%</span>
+                  </div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-container">
+                    Paket Kembulan Berempat
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-body-text text-pretty">
+                    4 porsi Ayam Kampung atau Bebek Penyet Sambal Matah lengkap dengan nasi hangat, tahu tempe, dan es jeruk nipis hanya Rp 145.000 setiap Senin–Kamis.
+                  </p>
+                </div>
+                <footer class="pt-gutter-xs">
+                  <a
+                    href="https://wa.me/6281234567890?text=Halo%20Penyetku,%20saya%20ingin%20klaim%20Promo%20Paket%20Kembulan%20Berempat."
+                    class="btn-roll inline-flex items-center justify-center px-gutter-lg py-2.5 bg-secondary text-on-secondary rounded-sm font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change"
+                  >
+                    <span data-design-text-token="label-lg" class="roll-text-wrap">
+                      <span class="roll-text-inner">
+                        <span class="roll-text-line">Klaim Promo</span>
+                        <span class="roll-text-line" aria-hidden="true">Klaim Promo</span>
+                      </span>
+                    </span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Event Card 2 -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="promo-card bg-surface-container border border-outline hover:border-outline-gold transition-colors duration-300 rounded-sm overflow-hidden flex flex-col h-full"
+            >
+              <div class="aspect-video w-full overflow-hidden border-b border-outline">
+                <img
+                  src="../../images/event_chef_ulek.jpg"
+                  alt="Acara Live Ulek Sambal Nusantara bersama Chef Penyetku"
+                  class="w-full h-full object-cover"
+                >
+              </div>
+              <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Event Akhir Pekan</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Sabtu, 19.00 WIB</span>
+                  </div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-container">
+                    Live Ulek Sambal Nusantara
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-body-text text-pretty">
+                    Saksikan atraksi peracikan Sambal Matah dan Sambal Bajak segar langsung di meja makan bersama Head Chef Penyetku, gratis tambahan sambal sepuasnya.
+                  </p>
+                </div>
+                <footer class="pt-gutter-xs">
+                  <a
+                    href="https://wa.me/6281234567890?text=Halo%20Penyetku,%20saya%20ingin%20reservasi%20meja%20untuk%20Event%20Live%20Ulek%20Sabtu."
+                    class="btn-roll inline-flex items-center justify-center px-gutter-lg py-2.5 bg-secondary text-on-secondary rounded-sm font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change"
+                  >
+                    <span data-design-text-token="label-lg" class="roll-text-wrap">
+                      <span class="roll-text-inner">
+                        <span class="roll-text-line">Reservasi Meja</span>
+                        <span class="roll-text-line" aria-hidden="true">Reservasi Meja</span>
+                      </span>
+                    </span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Section 6: Footer -->
+    <footer id="lokasi" class="bg-surface-deep border-t border-outline pt-section-y pb-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-xl">
+          <!-- Col 1: Order & Reservation Box -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Pesan &amp; Reservasi</h3>
+            <div class="border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-xs bg-surface/50">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">WhatsApp Order</span>
+              <a href="https://wa.me/6281234567890" class="font-mono text-mono-sm text-on-surface tabular-nums hover:text-primary transition-colors duration-state-change">
+                +62 812-3456-7890
+              </a>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-body-text">
+              Buka Setiap Hari<br>
+              10.00 – 22.00 WIB
+            </p>
+          </div>
+
+          <!-- Col 2: Menu Links -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Menu</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li><a href="#menu" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Ayam Penyet</a></li>
+              <li><a href="#menu" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Bebek Penyet</a></li>
+              <li><a href="#menu" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Iga Penyet</a></li>
+              <li><a href="#menu" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Paket Hemat</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Tentang Links -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Tentang</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li><a href="#tentang" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Cerita Kami</a></li>
+              <li><a href="#lokasi" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Outlet</a></li>
+              <li><a href="#lokasi" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Karir</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Layanan Links -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Layanan</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li><a href="#menu" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Pesan Antar</a></li>
+              <li><a href="#lokasi" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Katering</a></li>
+              <li><a href="#lokasi" class="font-body text-body-sm text-body-text hover:text-primary transition-colors duration-state-change">Reservasi</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 5: Address & Email -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Outlet Utama</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-body-text text-balance">
+              Jl. Senopati No. 48, Kebayoran Baru, Jakarta Selatan 12190
+            </p>
+            <a href="mailto:halo@penyetku.id" class="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change">
+              halo@penyetku.id
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-outline pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-body-text">
+            © 2026 Penyetku. All rights reserved.
+          </p>
+          <div class="flex items-center gap-gutter-md">
+            <a href="#lokasi" aria-label="Instagram Penyetku" class="text-body-text hover:text-primary transition-colors duration-state-change">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#lokasi" aria-label="TikTok Penyetku" class="text-body-text hover:text-primary transition-colors duration-state-change">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+            </a>
+            <a href="https://wa.me/6281234567890" aria-label="WhatsApp Penyetku" class="text-body-text hover:text-primary transition-colors duration-state-change">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Order / Reservation Modal -->
+  <div id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-deep/80 backdrop-blur-sm p-page-margin" hidden>
+    <div id="order-modal-dialog" class="bg-surface-container border border-outline-gold rounded-sm max-w-md w-full p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h3 id="order-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Pesan Penyetku</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-body-text">Pilih menu andalan untuk dipesan via WhatsApp.</p>
+        </div>
+        <button id="close-order-btn" type="button" aria-label="Tutup dialog" class="text-body-text hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Pilihan menu andalan">
+        <label class="modal-menu-option flex items-center justify-between p-gutter-md rounded-sm border border-outline-gold bg-surface cursor-pointer transition-colors duration-200 hover:border-outline-gold">
+          <input type="radio" name="order-menu" value="Ayam Kampung Penyet Sambal Matah (Rp 35.000)" class="sr-only" checked>
+          <span class="font-body text-body-sm text-on-surface">Ayam Kampung Penyet Sambal Matah</span>
+          <span class="font-mono text-mono-sm text-primary tabular-nums">Rp 35.000</span>
+        </label>
+        <label class="modal-menu-option flex items-center justify-between p-gutter-md rounded-sm border border-outline bg-surface cursor-pointer transition-colors duration-200 hover:border-outline-gold">
+          <input type="radio" name="order-menu" value="Iga Sapi Penyet Sambal Matah (Rp 55.000)" class="sr-only">
+          <span class="font-body text-body-sm text-on-surface">Iga Sapi Penyet Sambal Matah</span>
+          <span class="font-mono text-mono-sm text-primary tabular-nums">Rp 55.000</span>
+        </label>
+        <label class="modal-menu-option flex items-center justify-between p-gutter-md rounded-sm border border-outline bg-surface cursor-pointer transition-colors duration-200 hover:border-outline-gold">
+          <input type="radio" name="order-menu" value="Bebek Goreng Penyet Sambal Matah (Rp 45.000)" class="sr-only">
+          <span class="font-body text-body-sm text-on-surface">Bebek Goreng Penyet Sambal Matah</span>
+          <span class="font-mono text-mono-sm text-primary tabular-nums">Rp 45.000</span>
+        </label>
+      </div>
+
+      <a
+        id="modal-wa-cta"
+        href="https://wa.me/6281234567890?text=Halo%20Penyetku,%20saya%20ingin%20memesan%20Ayam%20Kampung%20Penyet%20Sambal%20Matah%20(Rp%2035.000)."
+        class="btn-roll inline-flex items-center justify-center px-gutter-lg py-3 bg-primary text-on-primary rounded-sm font-label text-label-lg font-semibold uppercase tracking-wider hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change"
+      >
+        <span data-design-text-token="label-lg" class="roll-text-wrap">
+          <span class="roll-text-inner">
+            <span class="roll-text-line">Lanjut ke WhatsApp</span>
+            <span class="roll-text-line" aria-hidden="true">Lanjut ke WhatsApp</span>
+          </span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- GSAP, ScrollTrigger & Lenis via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+    (function () {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const prefersReducedMotion = reducedMotionQuery.matches;
+
+      const header = document.getElementById('site-header');
+      const centerBadge = document.getElementById('center-gold-badge');
+      const navList = document.querySelector('ul[data-component-id="list-interactive"]');
+      const navLinks = navList ? Array.from(navList.querySelectorAll('a[href^="#"]')) : [];
+      const navPill = document.getElementById('nav-active-pill');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const orderModal = document.getElementById('order-modal');
+      const openOrderBtn = document.getElementById('open-order-btn');
+      const heroOrderBtn = document.getElementById('hero-order-btn');
+      const closeOrderBtn = document.getElementById('close-order-btn');
+      const modalWaCta = document.getElementById('modal-wa-cta');
+      const modalOptions = Array.from(document.querySelectorAll('.modal-menu-option'));
+
+      const hasGsap = typeof window.gsap !== 'undefined';
+      const hasScrollTrigger = typeof window.ScrollTrigger !== 'undefined';
+      if (hasGsap && hasScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      /* --------------------------------------------------------------------
+       * FX-09: Momentum Smooth Scrolling (Lenis) — disabled on reduced motion
+       * -------------------------------------------------------------------- */
+      let lenis = null;
+      if (!prefersReducedMotion && typeof window.Lenis !== 'undefined') {
+        lenis = new Lenis({
+          duration: 1.0,
+          smoothWheel: true,
+          wheelMultiplier: 0.9
+        });
+
+        if (hasGsap && hasScrollTrigger) {
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add(function (time) {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      }
+
+      /* Smooth anchor navigation synced with Lenis */
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+
+          e.preventDefault();
+          closeMobileNav();
+
+          const offset = href === '#beranda' ? 0 : -(header ? header.offsetHeight : 80);
+          if (lenis) {
+            lenis.scrollTo(target, { offset: offset });
+          } else {
+            const top = target.getBoundingClientRect().top + window.scrollY + offset;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+          }
+        });
+      });
+
+      /* --------------------------------------------------------------------
+       * Section 1: Mobile Navigation Drawer (smooth fade + slideY)
+       * -------------------------------------------------------------------- */
+      let mobileNavCloseTimer = null;
+
+      function openMobileNav() {
+        if (!mobileNav || !mobileBtn) return;
+        clearTimeout(mobileNavCloseTimer);
+        mobileNav.classList.remove('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'true');
+        if (prefersReducedMotion) {
+          mobileNav.classList.add('mobile-nav-open');
+        } else {
+          requestAnimationFrame(function () {
+            mobileNav.classList.add('mobile-nav-open');
+          });
+        }
+      }
+
+      function closeMobileNav() {
+        if (!mobileNav || !mobileBtn || mobileNav.classList.contains('hidden')) return;
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileNav.classList.remove('mobile-nav-open');
+        if (prefersReducedMotion) {
+          mobileNav.classList.add('hidden');
+        } else {
+          clearTimeout(mobileNavCloseTimer);
+          mobileNavCloseTimer = setTimeout(function () {
+            mobileNav.classList.add('hidden');
+          }, 220);
+        }
+      }
+
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', function () {
+          if (mobileNav.classList.contains('hidden')) {
+            openMobileNav();
+          } else {
+            closeMobileNav();
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+       * Section 1: FX-04 Sticky Glassmorphism & Center Gold Badge Morph
+       * -------------------------------------------------------------------- */
+      function updateHeaderState() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (header) {
+          header.classList.toggle('header-scrolled', y > 50);
+        }
+        if (centerBadge) {
+          centerBadge.classList.toggle('badge-compact', y > 80);
+        }
+      }
+      updateHeaderState();
+      window.addEventListener('scroll', updateHeaderState, { passive: true });
+      if (lenis) {
+        lenis.on('scroll', updateHeaderState);
+      }
+
+      /* --------------------------------------------------------------------
+       * Section 1: FX-01 Sliding Active Pill + Scroll-Spy
+       * -------------------------------------------------------------------- */
+      let activeNavLink = navLinks[0] || null;
+      let isHoveringNav = false;
+
+      function movePillTo(linkEl, immediate) {
+        if (!navPill || !navList || !linkEl) return;
+        const listRect = navList.getBoundingClientRect();
+        const linkRect = linkEl.getBoundingClientRect();
+        if (linkRect.width === 0) return;
+
+        const targetX = linkRect.left - listRect.left;
+        const targetW = linkRect.width;
+        const targetH = linkRect.height;
+
+        if (!hasGsap) {
+          navPill.style.width = targetW + 'px';
+          navPill.style.height = targetH + 'px';
+          navPill.style.transform = 'translate3d(' + targetX + 'px, -50%, 0)';
+          navPill.style.opacity = '1';
+        } else if (immediate || prefersReducedMotion) {
+          gsap.set(navPill, {
+            x: targetX,
+            yPercent: -50,
+            width: targetW,
+            height: targetH,
+            opacity: 1
+          });
+        } else {
+          gsap.to(navPill, {
+            x: targetX,
+            yPercent: -50,
+            width: targetW,
+            height: targetH,
+            opacity: 1,
+            duration: 0.32,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+        }
+      }
+
+      function setActiveSection(id) {
+        const matched = navLinks.find(function (a) {
+          return a.getAttribute('href') === '#' + id;
+        });
+        if (!matched) return;
+        activeNavLink = matched;
+
+        navLinks.forEach(function (a) {
+          const isActive = a === matched;
+          if (isActive) {
+            a.setAttribute('aria-current', 'page');
+            a.classList.add('text-on-surface');
+            a.classList.remove('text-body-text');
+          } else {
+            a.removeAttribute('aria-current');
+            a.classList.remove('text-on-surface');
+            a.classList.add('text-body-text');
+          }
+        });
+
+        if (!isHoveringNav) {
+          movePillTo(activeNavLink, false);
+        }
+      }
+
+      if (navList && navLinks.length > 0) {
+        navLinks.forEach(function (link) {
+          link.addEventListener('mouseenter', function () {
+            isHoveringNav = true;
+            movePillTo(link, false);
+          });
+          link.addEventListener('focus', function () {
+            isHoveringNav = true;
+            movePillTo(link, false);
+          });
+        });
+
+        navList.addEventListener('mouseleave', function () {
+          isHoveringNav = false;
+          if (activeNavLink) movePillTo(activeNavLink, false);
+        });
+        navList.addEventListener('focusout', function (e) {
+          if (!navList.contains(e.relatedTarget)) {
+            isHoveringNav = false;
+            if (activeNavLink) movePillTo(activeNavLink, false);
+          }
+        });
+
+        /* Position pill once fonts/layout are ready */
+        requestAnimationFrame(function () {
+          if (activeNavLink) movePillTo(activeNavLink, true);
+        });
+        window.addEventListener('resize', function () {
+          if (activeNavLink) movePillTo(activeNavLink, true);
+        });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            if (activeNavLink) movePillTo(activeNavLink, true);
+          });
+        }
+
+        /* Scroll-spy across sections (DOM order independent) */
+        const trackedIds = ['beranda', 'tentang', 'menu', 'galeri', 'event-promo', 'lokasi'];
+        const trackedSections = trackedIds
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+
+        function updateScrollSpy() {
+          const scrollPos = (window.scrollY || 0) + (header ? header.offsetHeight : 80) + 120;
+          const docHeight = document.documentElement.scrollHeight;
+          const winBottom = (window.scrollY || 0) + window.innerHeight;
+
+          if (winBottom >= docHeight - 24) {
+            setActiveSection('lokasi');
+            return;
+          }
+
+          let currentId = trackedSections[0] ? trackedSections[0].id : 'beranda';
+          for (let i = 0; i < trackedSections.length; i++) {
+            const sec = trackedSections[i];
+            if (sec.offsetTop <= scrollPos) {
+              currentId = sec.id;
+            }
+          }
+          setActiveSection(currentId);
+        }
+
+        window.addEventListener('scroll', updateScrollSpy, { passive: true });
+        if (lenis) lenis.on('scroll', updateScrollSpy);
+      }
+
+      /* --------------------------------------------------------------------
+       * Section 8: Modal Pemesanan (Smooth Transition + Lenis Pause/Resume)
+       * -------------------------------------------------------------------- */
+      let modalCloseTimer = null;
+
+      function openModal() {
+        if (!orderModal) return;
+        clearTimeout(modalCloseTimer);
+        orderModal.hidden = false;
+        if (lenis) lenis.stop();
+        document.body.style.overflow = 'hidden';
+
+        if (prefersReducedMotion) {
+          orderModal.classList.add('modal-open');
+        } else {
+          requestAnimationFrame(function () {
+            orderModal.classList.add('modal-open');
+          });
+        }
+        if (closeOrderBtn) closeOrderBtn.focus();
+      }
+
+      function closeModal() {
+        if (!orderModal || orderModal.hidden) return;
+        orderModal.classList.remove('modal-open');
+        if (lenis) lenis.start();
+        document.body.style.overflow = '';
+
+        if (prefersReducedMotion) {
+          orderModal.hidden = true;
+        } else {
+          clearTimeout(modalCloseTimer);
+          modalCloseTimer = setTimeout(function () {
+            orderModal.hidden = true;
+          }, 220);
+        }
+      }
+
+      if (openOrderBtn) openOrderBtn.addEventListener('click', openModal);
+      if (heroOrderBtn) heroOrderBtn.addEventListener('click', openModal);
+      if (closeOrderBtn) closeOrderBtn.addEventListener('click', closeModal);
+      if (orderModal) {
+        orderModal.addEventListener('click', function (e) {
+          if (e.target === orderModal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && orderModal && !orderModal.hidden) {
+          closeModal();
+        }
+      });
+
+      /* Interactive menu selection inside modal */
+      modalOptions.forEach(function (label) {
+        const input = label.querySelector('input[type="radio"]');
+        if (!input) return;
+        input.addEventListener('change', function () {
+          modalOptions.forEach(function (opt) {
+            const optInput = opt.querySelector('input[type="radio"]');
+            const selected = optInput && optInput.checked;
+            opt.classList.toggle('border-outline-gold', selected);
+            opt.classList.toggle('border-outline', !selected);
+          });
+          if (modalWaCta && input.checked) {
+            const msg = 'Halo Penyetku, saya ingin memesan ' + input.value + '.';
+            modalWaCta.setAttribute('href', 'https://wa.me/6281234567890?text=' + encodeURIComponent(msg));
+          }
+        });
+      });
+
+      /* --------------------------------------------------------------------
+       * GSAP Motion & ScrollTrigger Animations (disabled on reduced motion)
+       * -------------------------------------------------------------------- */
+      if (!prefersReducedMotion && hasGsap && hasScrollTrigger) {
+        const mm = gsap.matchMedia();
+
+        /* Exact cubic-bezier(0.16, 1, 0.3, 1) easeOutExpo curve for FX-03 */
+        function easeOutExpoCurve(t) {
+          return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+        }
+
+        /* Section 2: Hero Masked Kinetic Typography (FX-03) + Staggered Fade-Up */
+        const heroTl = gsap.timeline({ delay: 0.08 });
+        heroTl
+          .from('.hero-reveal-line', {
+            yPercent: 100,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: easeOutExpoCurve,
+            clearProps: 'transform'
+          })
+          .from('.hero-fade-up', {
+            y: 16,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity'
+          }, '-=0.32');
+
+        /* Section 3: Keunggulan Cards Stable Fade-Up */
+        gsap.from('.keunggulan-card', {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.14,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#keunggulan',
+            start: 'top 78%',
+            once: true
+          }
+        });
+
+        /* Section 4: Cerita & Filosofi Rasa (FX-03 Photo Scale + FX-07 Text Stagger) */
+        const storyTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#tentang',
+            start: 'top 75%',
+            once: true
+          }
+        });
+        storyTl
+          .from('.story-photo-reveal', {
+            scale: 1.06,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity'
+          })
+          .from('.story-text-reveal', {
+            y: 20,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity'
+          }, '-=0.55');
+
+        /* Section 5: Menu List Staggered Reveal (FX-07) */
+        gsap.from('ul[data-component-id="list-two-line"] li', {
+          y: 16,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: 'ul[data-component-id="list-two-line"]',
+            start: 'top 80%',
+            once: true
+          }
+        });
+
+        /* Section 7: Event & Promo Cards Viewport Reveal (FX-07) */
+        gsap.from('.promo-card', {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.15,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#event-promo',
+            start: 'top 78%',
+            once: true
+          }
+        });
+
+        /* Mobile (< 768px): No parallax — simple fade-up for gallery carousel */
+        mm.add('(max-width: 767px)', function () {
+          gsap.from('.gallery-fig', {
+            y: 18,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '#galeri',
+              start: 'top 82%',
+              once: true
+            }
+          });
+        });
+
+        /* Desktop/Tablet Parallax (>= 768px) — disabled on mobile (< 768px) */
+        mm.add('(min-width: 768px)', function () {
+          /* Section 3: Gentle vertical parallax on center image (FX-06) */
+          gsap.fromTo('.keunggulan-parallax-img',
+            { y: 16, scale: 1.09 },
+            {
+              y: -16,
+              scale: 1.09,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '.keunggulan-center-frame',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1
+              }
+            }
+          );
+
+          /* Section 6: Side figures fade-up + center figure asymmetric parallax (FX-05) */
+          gsap.from('.gallery-fig-side', {
+            y: 22,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.14,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '#galeri',
+              start: 'top 78%',
+              once: true
+            }
+          });
+
+          gsap.fromTo('.gallery-fig-center',
+            { y: 20 },
+            {
+              y: -12,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#galeri',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1
+              }
+            }
+          );
+        });
+
+        /* Desktop-only Scroll-Linked Sambal Pot Visual (>= 1024px) */
+        mm.add('(min-width: 1024px)', function () {
+          gsap.fromTo('.menu-sambal-visual',
+            { rotation: -4, y: 12, scale: 1.08 },
+            {
+              rotation: 4,
+              y: -12,
+              scale: 1.08,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#menu',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2
+              }
+            }
+          );
+        });
+
+        /* Section 8: Footer intentionally kept static for effortless copying */
+      }
+    })();
+  </script>
+</body>
+</html>

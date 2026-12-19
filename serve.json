@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/screens/penyetku-landing/PenyetkuLanding.html"
+    }
+  ]
+}
